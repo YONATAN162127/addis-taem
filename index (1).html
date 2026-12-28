@@ -1,0 +1,51 @@
+<!doctype html><html lang="am"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Addis ጣዕም</title>
+<meta name="claude:search" content="A food ordering menu in Amharic and English. Pick breakfast or lunch dishes, add them to a cart, choose a payment method and copy the order message.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@800&family=Noto+Sans+Ethiopic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6f1;--card:#fff;--ink:#17251c;--mute:#56645a;--brand:#0f5c3a;--on:#fff;--hot:#f2b705;--line:#cfd9cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1913;--card:#18251d;--ink:#eaf2ec;--mute:#a3b4a8;--brand:#5fcf95;--on:#062113;--line:#2e4436}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1913;--card:#18251d;--ink:#eaf2ec;--mute:#a3b4a8;--brand:#5fcf95;--on:#062113;--line:#2e4436}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans Ethiopic",sans-serif}
+main{max-width:520px;margin:auto;padding:16px}h1{font:800 2.2rem "Noto Serif Ethiopic",serif;color:var(--brand);margin:8px 0 0}h2{font-size:1.15rem;margin:28px 0 8px}p{margin:4px 0;color:var(--mute)}
+.tabs{display:flex;gap:8px;margin:16px 0}button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+button{cursor:pointer;font-weight:600}.tabs button{flex:1}.tabs [aria-pressed=true],.go{background:var(--brand);color:var(--on);border-color:var(--brand)}
+ul{list-style:none;margin:0;padding:0}li{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}li>div{flex:1}li span{display:block;color:var(--mute);font-size:.9rem}li button{min-width:42px}
+label{display:block;margin:10px 0}label>*{display:block;width:100%;margin-top:4px}.go{width:100%}#total{font-weight:600;font-size:1.2rem;color:var(--ink);margin:12px 0}
+.free{border-left:6px solid var(--hot);padding-left:10px;margin-top:12px}
+button:disabled{opacity:.45;cursor:not-allowed}
+</style></head><body><main>
+<h1>Addis ጣዕም</h1><p>Home-made food, delivered. ቤት የተዘጋጀ ምግብ እስከ ደጃፍዎ።</p>
+<p class="free">ነፃ ዴሊቨሪ: ከጌትሸት እስከ ሰንሻይን፣ ኢኖቫ፣ ለምለም ጣቢያ እና ዝቋላ</p>
+<div class="tabs"><button id="t0" aria-pressed="true">ቁርስ Breakfast</button><button id="t1" aria-pressed="false">ምሳ Lunch</button></div>
+<ul id="menu"></ul>
+<h2>ትዕዛዝዎ Your order</h2><ul id="cart"></ul><p id="total"></p>
+<label>ስም Name<input id="name"></label><label>ስልክ Phone<input id="phone" type="tel"></label><p id="hint"></p>
+<label>አካባቢ Area<select id="area"><option>ጌትሸት</option><option>ሰንሻይን</option><option>ኢኖቫ</option><option>ለምለም ጣቢያ</option><option>ዝቋላ</option><option value="other">ሌላ Other (fee confirmed by phone)</option></select></label>
+<label>ትክክለኛ አድራሻ Exact address<input id="addr"></label>
+<label>ክፍያ Payment<select id="pay"><option>Cash on delivery</option><option>Telebirr transfer</option></select></label>
+<button class="go" id="order">ትዕዛዝ አዘጋጅ Prepare order</button>
+<p id="msg" role="status"></p><label id="outwrap" hidden>Your order message<textarea id="out" rows="9" readonly></textarea></label>
+<button class="go" id="copy" hidden>Copy order</button>
+</main><script>
+const M=[[["የፆም ፉል በአቮካዶ"],["ፉል ስፔሻል በአቮካዶና እንቁላል"],["እንቁላል ፍርፍር"],["እንቁላል ፍርፍር በስጋ"],["የፆም ፍርፍር"],["ፍርፍር በስጋ"],["ጎን ለጎን ፍርፍርና ፓስታ"],["የቀይ ጤፍ ጨጨብሳ"],["የቀይ ጤፍ ጨጨብሳ በማር፣ በእንቁላልና በእርጎ"],["ፓስታ"]],
+[["በየአይነቱ"],["አልጫ ምስር"],["ፓስታ በአትክልት"],["ሽሮ ፈሰስ"],["ጎን ለጎን ፓስታና ድርቆሽ ፍርፍር"],["ፍርፍር"],["ሩዝ በአትክልት"],["ሽሮ በአቮካዶ"],["ምስር በስጋ"],["ድንች በስጋ"]]];
+const SHOP="YOBE2127"; // your Telegram username, without @
+const $=i=>document.getElementById(i),cart=new Map();let tab=0;
+function row(name,sub,btns){const li=document.createElement("li"),d=document.createElement("div"),s=document.createElement("span");d.textContent=name;s.textContent=sub;d.append(s);li.append(d);for(const[t,l,f]of btns){const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-label",l+" "+name);b.onclick=f;li.append(b)}return li}
+function add(n,p,q){const c=cart.get(n)||{p,q:0};c.q+=q;c.q>0?cart.set(n,c):cart.delete(n);$("outwrap").hidden=$("copy").hidden=true;$("msg").textContent="";draw()}
+function sum(){return cart.size?"ዋጋ፦ በመልዕክት ይገለጻል (price sent by message)":"Tap + to add food."}
+function draw(){$("menu").replaceChildren(...M[tab].map(([n,p])=>row(n,"",[["+","Add",()=>add(n,p,1)]])));
+$("cart").replaceChildren(...[...cart].map(([n,c])=>row(n,"ብዛት Qty: "+c.q,[["−","Remove one",()=>add(n,c.p,-1)],["+","Add one",()=>add(n,c.p,1)]])));$("total").textContent=sum()}
+[0,1].forEach(i=>$("t"+i).onclick=()=>{tab=i;[0,1].forEach(j=>$("t"+j).setAttribute("aria-pressed",i==j));draw()});
+const phone=()=>{const m=$("phone").value.replace(/[\s-]/g,"").match(/^(?:\+?251|0)([79]\d{8})$/);return m?"+251"+m[1]:""};
+const check=()=>{const ok=!!phone();$("order").disabled=!ok;$("hint").textContent=ok?"✅ ስልክ ቁጥር ተቀባይነት አለው":"ለማዘዝ ትክክለኛ ስልክ ቁጥር ያስገቡ (09… ወይም 07…)"};
+$("phone").oninput=check;check();
+$("order").onclick=()=>{const v=i=>$(i).value.trim();if(!cart.size||!v("name")||!v("phone")||!v("addr")){$("msg").textContent="Add food and fill in name, phone and address.";return}
+const a=$("area").value,L="━━━━━━━━━━━━";$("out").value=["🧾 አዲስ ትዕዛዝ | Addis ጣዕም",L,...[...cart].map(([n,c])=>"🍽️ "+n+"  × "+c.q),L,"👤 ስም፦ "+v("name"),"📞 ስልክ፦ "+phone(),"📍 አካባቢ፦ "+(a=="other"?"ሌላ (የዴሊቨሪ ዋጋ ይረጋገጥ)":a),"🏠 አድራሻ፦ "+v("addr"),"💵 ክፍያ፦ "+$("pay").value,L,"💬 ዋጋውን በመልዕክት ያሳውቁኝ","🙏 እናመሰግናለን!"].join("\n");
+$("outwrap").hidden=$("copy").hidden=false;$("msg").textContent="Copy this message and send it to us on Telegram.";
+if(SHOP)location.href="https://t.me/"+SHOP+"?text="+encodeURIComponent($("out").value)};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("out").value);$("msg").textContent="Copied."}catch(e){$("out").select();$("msg").textContent="Press and hold the text to copy it."}};
+draw();
+</script></body></html>
