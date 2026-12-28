@@ -28,16 +28,15 @@ label{display:block;margin:10px 0}label>*{display:block;width:100%;margin-top:4p
 <p id="msg" role="status"></p><label id="outwrap" hidden>Your order message<textarea id="out" rows="9" readonly></textarea></label>
 <button class="go" id="copy" hidden>Copy order</button>
 </main><script>
-const M=[[["የፆም ፉል በአቮካዶ"],["ፉል ስፔሻል በአቮካዶና እንቁላል"],["እንቁላል ፍርፍር"],["እንቁላል ፍርፍር በስጋ"],["የፆም ፍርፍር"],["ፍርፍር በስጋ"],["ጎን ለጎን ፍርፍርና ፓስታ",150],["የቀይ ጤፍ ጨጨብሳ"],["የቀይ ጤፍ ጨጨብሳ በማር፣ በእንቁላልና በእርጎ"],["ፓስታ",150]],
-[["በየአይነቱ",175],["አልጫ ምስር"],["ፓስታ በአትክልት",150],["ሽሮ ፈሰስ",175],["ጎን ለጎን ፓስታና ድርቆሽ ፍርፍር",150],["ፍርፍር"],["ሩዝ በአትክልት"],["ሽሮ በአቮካዶ",175],["ምስር በስጋ"],["ድንች በስጋ"]]];
+const M=[[["የፆም ፉል በአቮካዶ"],["ፉል ስፔሻል በአቮካዶና እንቁላል"],["እንቁላል ፍርፍር"],["እንቁላል ፍርፍር በስጋ"],["የፆም ፍርፍር"],["ፍርፍር በስጋ"],["ጎን ለጎን ፍርፍርና ፓስታ"],["የቀይ ጤፍ ጨጨብሳ"],["የቀይ ጤፍ ጨጨብሳ በማር፣ በእንቁላልና በእርጎ"],["ፓስታ"]],
+[["በየአይነቱ"],["አልጫ ምስር"],["ፓስታ በአትክልት"],["ሽሮ ፈሰስ"],["ጎን ለጎን ፓስታና ድርቆሽ ፍርፍር"],["ፍርፍር"],["ሩዝ በአትክልት"],["ሽሮ በአቮካዶ"],["ምስር በስጋ"],["ድንች በስጋ"]]];
 const SHOP="YOBE2127"; // your Telegram username, without @
 const $=i=>document.getElementById(i),cart=new Map();let tab=0;
-const price=p=>p?p+" ብር":"ዋጋ [ ] ብር";
 function row(name,sub,btns){const li=document.createElement("li"),d=document.createElement("div"),s=document.createElement("span");d.textContent=name;s.textContent=sub;d.append(s);li.append(d);for(const[t,l,f]of btns){const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-label",l+" "+name);b.onclick=f;li.append(b)}return li}
 function add(n,p,q){const c=cart.get(n)||{p,q:0};c.q+=q;c.q>0?cart.set(n,c):cart.delete(n);$("outwrap").hidden=$("copy").hidden=true;$("msg").textContent="";draw()}
-function sum(){let t=0,u=false;cart.forEach(c=>c.p?t+=c.p*c.q:u=true);return cart.size?"ድምር Total: "+t+" ብር"+(u?" + unpriced items":""):"Tap + to add food."}
-function draw(){$("menu").replaceChildren(...M[tab].map(([n,p])=>row(n,price(p),[["+","Add",()=>add(n,p,1)]])));
-$("cart").replaceChildren(...[...cart].map(([n,c])=>row(n,c.q+" × "+price(c.p),[["−","Remove one",()=>add(n,c.p,-1)],["+","Add one",()=>add(n,c.p,1)]])));$("total").textContent=sum()}
+function sum(){return cart.size?"ዋጋ፦ በመልዕክት ይገለጻል (price sent by message)":"Tap + to add food."}
+function draw(){$("menu").replaceChildren(...M[tab].map(([n,p])=>row(n,"",[["+","Add",()=>add(n,p,1)]])));
+$("cart").replaceChildren(...[...cart].map(([n,c])=>row(n,"ብዛት Qty: "+c.q,[["−","Remove one",()=>add(n,c.p,-1)],["+","Add one",()=>add(n,c.p,1)]])));$("total").textContent=sum()}
 [0,1].forEach(i=>$("t"+i).onclick=()=>{tab=i;[0,1].forEach(j=>$("t"+j).setAttribute("aria-pressed",i==j));draw()});
 $("order").onclick=()=>{const v=i=>$(i).value.trim();if(!cart.size||!v("name")||!v("phone")||!v("addr")){$("msg").textContent="Add food and fill in name, phone and address.";return}
 const a=$("area").value;$("out").value=["Addis ጣዕም",...[...cart].map(([n,c])=>n+" × "+c.q),sum(),v("name")+", "+v("phone"),(a=="other"?"Other area (delivery fee to confirm)":a)+", "+v("addr"),$("pay").value].join("\n");
