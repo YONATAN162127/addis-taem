@@ -38,7 +38,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 const M=[[["የፆም ፉል በአቮካዶ"],["ፉል ስፔሻል በአቮካዶና እንቁላል"],["እንቁላል ፍርፍር"],["እንቁላል ፍርፍር በስጋ"],["የፆም ፍርፍር",165],["ፍርፍር በስጋ"],["ጎን ለጎን ፍርፍርና ፓስታ"],["የቀይ ጤፍ ጨጨብሳ"],["የቀይ ጤፍ ጨጨብሳ በማር፣ በእንቁላልና በእርጎ"],["ፓስታ",175]],
 [["በየአይነቱ",175],["አልጫ ምስር",175],["ፓስታ በአትክልት"],["ሽሮ ፈሰስ",175],["ጎን ለጎን ፓስታና ድርቆሽ ፍርፍር",185],["ፍርፍር"],["ሩዝ በአትክልት"],["ሽሮ በአቮካዶ",175],["ምስር በስጋ"],["ድንች በስጋ"]]];
 const SHOP="YOBE2127"; // your Telegram username, without @
-const TELEBIRR=""; // your Telebirr number and account name
+const TELEBIRR="+251955209429"; // your Telebirr number and account name
 const $=i=>document.getElementById(i),cart=new Map();let tab=0;
 const tg=window.Telegram&&Telegram.WebApp;
 // true only when opened from the bot's keyboard button
@@ -62,7 +62,7 @@ $("outwrap").hidden=$("copy").hidden=false;$("msg").textContent="Copy this messa
 if(SHOP)location.href="https://t.me/"+SHOP+"?text="+encodeURIComponent($("out").value)};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("out").value);$("msg").textContent="Copied."}catch(e){$("out").select();$("msg").textContent="Press and hold the text to copy it."}};
 $("pay").onchange=()=>{const p=$("payinfo");p.hidden=$("pay").value!="Telebirr transfer";
-p.textContent=(TELEBIRR?"ቴሌብር፦ "+TELEBIRR+"። ":"የቴሌብር ቁጥሩን በመልዕክት እንልክልዎታለን። ")+"እባክዎ ክፍያውን ፈጽመው የከፈሉበትን ስክሪንሾት ይላኩልን።"};
+p.textContent=(TELEBIRR?"ቴሌብር፦ "+TELEBIRR+"+251955209429":"የቴሌብር ቁጥሩን በመልዕክት እንልክልዎታለን። ")+"እባክዎ ክፍያውን ፈጽመው የከፈሉበትን ስክሪንሾት ይላኩልን።"};
 $("send").onclick=()=>{const c=$("note").value.trim();if(!c){$("notemsg").textContent="አስተያየትዎን ይጻፉ። Write your comment first.";return}
 if(inBot){tg.sendData(JSON.stringify({t:"comment",text:c}));return}
 location.href="https://t.me/"+SHOP+"?text="+encodeURIComponent("💬 አስተያየት፦ "+c)};
